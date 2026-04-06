@@ -262,7 +262,7 @@
     .qr-block {
       position: absolute;
       top: 78px;
-      right: 42px;
+      right: 60px;
       text-align: center;
       z-index: 12;
       width: 116px;
@@ -333,12 +333,13 @@
       color: #9ca3af;
     }
 
-    @page {
-      size: 11in 8.5in;
-      margin: 0;
-    }
-
     @media print {
+
+      @page {
+        /* size: 1056px 816px; */
+        size: 11in 8.5in;
+        margin: 0;
+      }
 
       html,
       body {
@@ -348,13 +349,15 @@
         padding: 0;
         background: #ffffff;
         overflow: hidden;
-        
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
       }
 
       body {
         display: flex;
         justify-content: center;
         align-items: center;
+        min-width: 0;
       }
 
       .certificate {
